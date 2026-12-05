@@ -1,5 +1,5 @@
 +++
-title = '首页'
+title = 'NoWint'
 description = '记录技术、产品与生活。'
 +++
 

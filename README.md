@@ -21,7 +21,7 @@ NoWint 的个人博客，使用 [Hugo](https://gohugo.io/) + [PaperMod](https://
 
 文章页使用 [giscus](https://github.com/giscus/giscus)，评论数据存放在 GitHub Discussions 中。
 
-首次启用需要在 GitHub 上安装 giscus App：打开 https://github.com/apps/giscus ，选择 `NoWint/blog` 仓库安装。安装后评论区即可正常加载。
+首次启用需要在 GitHub 上安装 giscus App：打开 https://github.com/apps/giscus/installations/new ，选择 `NoWint` 账号和 `NoWint/blog` 仓库安装。安装后评论区即可正常加载。
 
 ## 本地写文章
 

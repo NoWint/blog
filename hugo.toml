@@ -40,7 +40,7 @@ buildExpired = false
   ShowToc = true
   TocOpen = false
   disableSpecial1stPost = false
-  disableScrollToTop = false
+  disableScrollToTop = true
   hidemeta = false
   hideSummary = false
 

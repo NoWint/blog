@@ -1,5 +1,6 @@
-{{- if .Param "comments" }}
+{{- if and (.Param "comments") (eq .Section "posts") }}
 <div class="giscus-wrap">
+  <h2 class="comments-title">评论</h2>
   <div class="giscus"></div>
   <script src="https://giscus.app/client.js"
     data-repo="NoWint/blog"
@@ -11,11 +12,14 @@
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="top"
-    data-theme="dark"
+    data-theme="transparent_dark"
     data-lang="zh-CN"
     data-loading="lazy"
     crossorigin="anonymous"
     async>
   </script>
+  <noscript>
+    <p>评论需要启用 JavaScript。也可以前往 <a href="https://github.com/NoWint/blog/discussions">GitHub Discussions</a> 参与讨论。</p>
+  </noscript>
 </div>
 {{- end }}
