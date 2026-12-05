@@ -30,8 +30,9 @@ jobs:
         run: |
           set -euo pipefail
           base_url="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+          deb="${{ runner.temp }}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           curl --fail --location --retry 3 --retry-delay 2 \
-            -o "${{ runner.temp }}/hugo.deb" \
+            -o "$deb" \
             "${base_url}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
           curl --fail --location --retry 3 --retry-delay 2 \
             -o "${{ runner.temp }}/hugo_checksums.txt" \
@@ -39,7 +40,7 @@ jobs:
           cd "${{ runner.temp }}"
           grep "hugo_extended_${HUGO_VERSION}_linux-amd64.deb" hugo_checksums.txt \
             | sha256sum --check --status
-          sudo dpkg -i "${{ runner.temp }}/hugo.deb"
+          sudo dpkg -i "$deb"
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
