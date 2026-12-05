@@ -17,6 +17,12 @@ NoWint 的个人博客，使用 [Hugo](https://gohugo.io/) + [PaperMod](https://
 
 「首页」条目可以直接编辑主页展示的文字内容。
 
+## 评论
+
+文章页使用 [giscus](https://github.com/giscus/giscus)，评论数据存放在 GitHub Discussions 中。
+
+首次启用需要在 GitHub 上安装 giscus App：打开 https://github.com/apps/giscus ，选择 `NoWint/blog` 仓库安装。安装后评论区即可正常加载。
+
 ## 本地写文章
 
 在 `content/posts/` 下新建 Markdown 文件，例如 `content/posts/my-new-post.md`：

@@ -1,7 +1,7 @@
 baseURL = 'https://nowint.github.io/blog/'
 locale = 'zh-cn'
 defaultContentLanguage = 'zh'
-title = 'NoWint 的博客'
+title = 'NoWint'
 theme = 'PaperMod'
 
 enableRobotsTXT = true
@@ -23,9 +23,11 @@ buildExpired = false
   env = 'production'
   description = '记录技术、产品与生活。'
   author = 'NoWint'
-  defaultTheme = 'auto'
+  defaultTheme = 'dark'
+  disableThemeToggle = true
   DateFormat = '2006-01-02'
   mainSections = ['posts']
+  comments = true
 
   ShowReadingTime = true
   ShowShareButtons = false

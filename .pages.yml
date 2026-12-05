@@ -8,6 +8,7 @@ content:
     type: collection
     path: content/posts
     format: toml-frontmatter
+    exclude: [_index.md]
     filename: '{year}-{month}-{day}-{primary}.md'
     fields:
       - name: title

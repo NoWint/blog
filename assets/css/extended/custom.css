@@ -1,7 +1,350 @@
+/* ---------- Typography ---------- */
+:root {
+  --font-sans: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --link: #8ab4f8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: var(--theme);
+  font-size: 16px;
+}
+
+/* ---------- Deep black, Wikipedia-like palette ---------- */
+:root,
+:root[data-theme="dark"] {
+  --theme: #000000;
+  --entry: #000000;
+  --primary: #f0f0f0;
+  --secondary: #a3a3a3;
+  --tertiary: #303030;
+  --content: #d6d6d6;
+  --code-block-bg: #0b0b0b;
+  --code-bg: #111111;
+  --border: #262626;
+  --radius: 2px;
+  color-scheme: dark;
+}
+
+/* ---------- Wikipedia-like chrome ---------- */
+.header {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.logo a {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#menu a {
+  color: var(--secondary);
+  transition: color 220ms var(--ease-out-quart);
+}
+
+#menu a:hover,
+#menu a > span.active {
+  color: var(--primary);
+}
+
+#menu a > span {
+  position: relative;
+  display: inline-block;
+}
+
+#menu a > span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 380ms var(--ease-out-expo);
+}
+
+#menu a:hover > span::after,
+#menu a > span.active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ---------- Archive lists ---------- */
+.archive-year:not(:last-of-type),
+.archive-month:not(:last-of-type) {
+  border-bottom: 0;
+}
+
+/* ---------- Article layout ---------- */
+.main {
+  animation: content-in 460ms var(--ease-out-expo) both;
+}
+
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.post-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.post-meta,
+.entry-footer {
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+
+.post-content {
+  color: var(--content);
+  line-height: 1.75;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.post-content h1 {
+  font-size: 1.9rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+  margin-top: 2.2rem;
+}
+
+.post-content h2 {
+  font-size: 1.45rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+  margin-top: 2rem;
+}
+
+.post-content h3 {
+  font-size: 1.2rem;
+  margin-top: 1.6rem;
+}
+
+.post-content a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color 220ms var(--ease-out-quart), text-decoration-color 220ms ease;
+}
+
+.post-content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Markdown renderer ---------- */
+.post-content blockquote {
+  border-left: 3px solid var(--tertiary);
+  background: transparent;
+  color: var(--secondary);
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+.post-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+.post-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.post-content th {
+  background: #0a0a0a;
+  font-weight: 600;
+}
+
+.post-content code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.1em 0.3em;
+  font-size: 0.9em;
+}
+
+.post-content pre {
+  background: var(--code-block-bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.post-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.post-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Lists: no cards, just matter ---------- */
+.post-entry {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.1rem 0;
+  margin: 0;
+}
+
+.post-entry:hover {
+  background: transparent;
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+}
+
+.post-entry .entry-header h2 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.post-entry .entry-content {
+  color: var(--secondary);
+}
+
+.post-entry .entry-footer {
+  color: var(--secondary);
+}
+
+/* ---------- Taxonomy, tags, search ---------- */
+.post-tags a,
+.terms-tags a {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--link);
+  padding: 0;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.search-input {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+/* ---------- Table of contents ---------- */
+details.toc {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---------- Comments ---------- */
+.giscus-wrap {
+  margin-top: 3rem;
+}
+
+.giscus-frame {
+  width: 100%;
+}
+
+/* ---------- Home ---------- */
 .home-page {
   padding-top: 1.5rem;
 }
 
 .home-page .post-content > h1:first-child {
   margin-top: 0;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+/* ---------- Page transitions ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 400ms var(--ease-out-expo) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- Motion safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
