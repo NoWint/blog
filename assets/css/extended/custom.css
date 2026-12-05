@@ -1,0 +1,7 @@
+.home-page {
+  padding-top: 1.5rem;
+}
+
+.home-page .post-content > h1:first-child {
+  margin-top: 0;
+}

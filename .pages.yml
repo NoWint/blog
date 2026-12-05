@@ -1,0 +1,58 @@
+media:
+  input: static/images
+  output: /images
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    format: toml-frontmatter
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+        required: true
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: false
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: body
+        label: 正文
+        type: rich-text
+
+  - name: home
+    label: 首页
+    type: file
+    path: content/_index.md
+    format: toml-frontmatter
+    fields:
+      - name: title
+        label: 标题
+        type: string
+      - name: description
+        label: 描述
+        type: text
+      - name: body
+        label: 首页内容
+        type: rich-text
+
+settings:
+  content:
+    merge: true

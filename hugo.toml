@@ -1,0 +1,77 @@
+baseURL = 'https://nowint.github.io/blog/'
+locale = 'zh-cn'
+defaultContentLanguage = 'zh'
+title = 'NoWint 的博客'
+theme = 'PaperMod'
+
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup]
+  [markup.highlight]
+    noClasses = false
+
+[params]
+  env = 'production'
+  description = '记录技术、产品与生活。'
+  author = 'NoWint'
+  defaultTheme = 'auto'
+  DateFormat = '2006-01-02'
+  mainSections = ['posts']
+
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  ShowToc = true
+  TocOpen = false
+  disableSpecial1stPost = false
+  disableScrollToTop = false
+  hidemeta = false
+  hideSummary = false
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/NoWint'
+
+[[menu.main]]
+  name = '首页'
+  pageRef = '/'
+  weight = 5
+
+[[menu.main]]
+  name = '文章'
+  pageRef = '/posts'
+  weight = 10
+
+[[menu.main]]
+  name = '归档'
+  pageRef = '/archives'
+  weight = 20
+
+[[menu.main]]
+  name = '标签'
+  pageRef = '/tags'
+  weight = 30
+
+[[menu.main]]
+  name = '关于'
+  pageRef = '/about'
+  weight = 40
+
+[[menu.main]]
+  name = '搜索'
+  pageRef = '/search'
+  weight = 50
